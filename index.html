@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Least Count Club — Live Friends Card Table</title>
-  <meta name="description" content="Private dark-poker Least Count card table for friends. Zero cash, instant room codes, Telugu memes & Rajini dialogues." />
+  <meta name="description" content="Private dark-poker Least Count card table for friends. Free social play, instant room codes, Telugu memes & Rajini dialogues." />
   <meta name="theme-color" content="#101418" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,11 +23,10 @@
     :root {
       --bg-outer: #0c0f13;
       --bg-felt: radial-gradient(circle at 50% 45%, #1e2630 0%, #12171d 72%, #0b0e12 100%);
-      --panel: rgba(20, 26, 33, 0.94);
-      --panel-soft: rgba(29, 37, 47, 0.85);
+      --panel: rgba(20, 26, 33, 0.95);
+      --panel-soft: rgba(29, 37, 47, 0.88);
       --gold: #d4af37;
       --gold-bright: #f3cf55;
-      --gold-dim: rgba(212, 175, 55, 0.25);
       --ivory: #fbf7ee;
       --ivory-border: #dfd6c3;
       --crimson: #b91c1c;
@@ -54,175 +53,187 @@
     button, input, select { font-family: inherit; }
     .app {
       display: flex; flex-direction: column; width: 100%; height: 100dvh;
-      padding-top: max(6px, var(--safe-top));
-      padding-bottom: max(6px, var(--safe-bottom));
-      background: var(--bg-felt); position: relative;
+      padding-top: max(4px, var(--safe-top));
+      padding-bottom: max(4px, var(--safe-bottom));
+      background: var(--bg-felt); position: relative; overflow: hidden;
     }
 
     /* Top Bar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 12px; gap: 8px; z-index: 10;
+      padding: 5px 10px; gap: 6px; z-index: 10; flex-shrink: 0;
       border-bottom: 1px solid rgba(255,255,255,0.07);
-      background: rgba(8, 11, 15, 0.55); backdrop-filter: blur(8px);
+      background: rgba(8, 11, 15, 0.6); backdrop-filter: blur(8px);
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.4px; font-size: 0.95rem; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; letter-spacing: 0.3px; font-size: 0.88rem; min-width: 0; }
     .crest-badge {
-      width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--gold);
+      width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--gold);
       display: grid; place-items: center; background: rgba(0,0,0,0.45); color: var(--gold);
-      font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
+      font-weight: 900; font-size: 0.9rem; flex-shrink: 0;
     }
     .status-dot {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem;
-      padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem;
+      padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted); white-space: nowrap;
     }
-    .status-dot i { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; display: inline-block; }
+    .status-dot i { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: inline-block; }
     .status-dot.online i { background: var(--green); }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .icon-btn {
-      background: var(--panel-soft); color: var(--text); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; cursor: pointer; font-weight: 600;
+      background: var(--panel-soft); color: var(--text); border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 8px; padding: 5px 9px; font-size: 0.74rem; cursor: pointer; font-weight: 700; white-space: nowrap;
     }
     .icon-btn.gold { border-color: var(--gold); color: var(--gold-bright); }
 
     /* Views */
-    .view { display: none; flex: 1; overflow: hidden; position: relative; }
+    .view { display: none; flex: 1; overflow: hidden; position: relative; min-height: 0; }
     .view.active { display: flex; flex-direction: column; }
 
-    /* Lobby View */
+    /* Lobby View — Compact Zero-Scroll Fit on Mobile */
     .lobby-wrap {
-      flex: 1; overflow-y: auto; padding: 14px 14px 18px;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      max-width: 520px; width: 100%; margin: 0 auto;
+      flex: 1; overflow-y: auto; padding: 8px 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      max-width: 500px; width: 100%; margin: 0 auto; min-height: 0;
     }
     .hero-card, .box-card {
       width: 100%; background: var(--panel); border: 1px solid rgba(212,175,55,0.22);
-      border-radius: 14px; padding: 14px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      border-radius: 12px; padding: 9px 11px; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
     }
-    .profile-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .profile-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
     .avatar-pill {
-      width: 42px; height: 42px; border-radius: 50%; background: #222b36;
-      border: 2px solid var(--gold); display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; background: #222b36;
+      border: 1.5px solid var(--gold); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
     }
     .profile-meta { flex: 1; min-width: 0; }
-    .profile-meta h2 { margin: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .profile-meta p { margin: 2px 0 0; font-size: 0.74rem; color: var(--muted); }
+    .profile-meta h2 { margin: 0; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-meta p { margin: 1px 0 0; font-size: 0.69rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    /* Join Row — Guaranteed Side-by-Side Fit Without Horizontal Overflow */
+    .join-row { display: flex; align-items: stretch; gap: 8px; width: 100%; margin-top: 5px; }
+    .join-row input {
+      flex: 1 1 0%; min-width: 0; width: 100%;
+      text-align: center; font-size: 0.98rem; font-weight: 800; letter-spacing: 3px;
+      text-transform: uppercase; background: rgba(0,0,0,0.45); color: var(--gold-bright);
+      border: 1px solid rgba(212,175,55,0.4); border-radius: 9px; padding: 8px 6px; outline: none;
+    }
+    .join-row input:focus { border-color: var(--gold-bright); }
+    .join-btn-inline {
+      flex: 0 0 auto; padding: 0 16px; border-radius: 9px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #e3be42, #b89021); color: #111317;
+      font-weight: 800; font-size: 0.84rem; white-space: nowrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .field label { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
     .field select, .field input {
-      background: rgba(0,0,0,0.35); color: var(--text); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; outline: none;
+      width: 100%; min-width: 0; background: rgba(0,0,0,0.38); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 6px 8px;
+      font-size: 0.8rem; outline: none;
     }
     .field input:focus, .field select:focus { border-color: var(--gold); }
+    .inline-target { display: flex; gap: 4px; width: 100%; min-width: 0; }
+    .inline-target select { flex: 1 1 0%; min-width: 0; }
+    .inline-target input { width: 66px; flex: 0 0 66px; text-align: center; font-weight: 700; color: var(--gold-bright); }
 
+    .lobby-cta-row { display: flex; gap: 7px; margin-top: 8px; }
     .btn-primary {
-      width: 100%; padding: 11px 14px; border-radius: 10px; border: none; cursor: pointer;
+      width: 100%; padding: 9px 12px; border-radius: 9px; border: none; cursor: pointer;
       background: linear-gradient(135deg, #e3be42, #b89021); color: #111317;
-      font-weight: 800; font-size: 0.92rem; letter-spacing: 0.3px; margin-top: 10px;
+      font-weight: 800; font-size: 0.86rem; letter-spacing: 0.2px;
     }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-secondary {
-      width: 100%; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      width: 100%; padding: 9px 10px; border-radius: 9px; cursor: pointer;
       background: rgba(255,255,255,0.06); color: var(--text);
-      border: 1px solid rgba(255,255,255,0.16); font-weight: 700; font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.16); font-weight: 700; font-size: 0.8rem; white-space: nowrap;
     }
-    .join-row { display: flex; gap: 8px; margin-top: 8px; }
-    .join-row input {
-      flex: 1; text-align: center; font-size: 1.05rem; font-weight: 800; letter-spacing: 4px;
-      text-transform: uppercase; background: rgba(0,0,0,0.4); color: var(--gold-bright);
-      border: 1px solid rgba(212,175,55,0.35); border-radius: 10px; padding: 9px;
-    }
-    .quick-links {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%;
-    }
+
+    .quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 100%; }
     .pill-link {
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-      color: var(--muted); padding: 6px 10px; border-radius: 999px; font-size: 0.74rem; cursor: pointer;
+      color: var(--muted); padding: 4px 9px; border-radius: 999px; font-size: 0.69rem; cursor: pointer;
     }
     .disclaimer {
-      font-size: 0.68rem; color: var(--muted); text-align: center; line-height: 1.35; opacity: 0.82;
-      padding: 2px 8px;
+      font-size: 0.63rem; color: var(--muted); text-align: center; line-height: 1.25; opacity: 0.8;
     }
 
     /* Waiting Room */
     .wait-wrap {
       flex: 1; display: flex; flex-direction: column; justify-content: space-between;
-      max-width: 500px; width: 100%; margin: 0 auto; padding: 12px 14px; gap: 10px;
+      max-width: 500px; width: 100%; margin: 0 auto; padding: 10px 12px; gap: 8px; min-height: 0;
     }
     .code-banner {
-      background: var(--panel); border: 1.5px solid var(--gold); border-radius: 14px;
-      padding: 12px; text-align: center;
+      background: var(--panel); border: 1.5px solid var(--gold); border-radius: 13px;
+      padding: 10px; text-align: center;
     }
-    .code-banner small { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
-    .code-digits { font-size: 2rem; font-weight: 900; letter-spacing: 6px; color: var(--gold-bright); margin: 4px 0 8px; }
+    .code-banner small { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+    .code-digits { font-size: 1.85rem; font-weight: 900; letter-spacing: 6px; color: var(--gold-bright); margin: 2px 0 6px; }
     .share-row { display: flex; gap: 8px; justify-content: center; }
     .seat-list {
       flex: 1; overflow-y: auto; background: var(--panel); border-radius: 12px;
-      padding: 10px; border: 1px solid rgba(255,255,255,0.08);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start;
+      padding: 8px; border: 1px solid rgba(255,255,255,0.08);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-content: start; min-height: 0;
     }
     .seat-chip {
-      display: flex; align-items: center; gap: 8px; padding: 8px;
-      border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 7px; padding: 7px 8px;
+      border-radius: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); min-width: 0;
     }
-    .seat-chip.empty { opacity: 0.45; border-style: dashed; }
-    .seat-chip .av { font-size: 1.2rem; }
-    .seat-chip .nm { font-size: 0.8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .seat-chip .tag { font-size: 0.65rem; color: var(--gold); }
+    .seat-chip.empty { opacity: 0.42; border-style: dashed; }
+    .seat-chip .av { font-size: 1.1rem; flex-shrink: 0; }
+    .seat-chip .nm { font-size: 0.77rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .seat-chip .tag { font-size: 0.63rem; color: var(--gold); }
 
-    /* Active Game Table (Zero Scroll 100dvh) */
+    /* Active Game Table (Zero-Scroll 100dvh) */
     .table-area {
       flex: 1; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 6px 8px 8px; position: relative; overflow: hidden;
+      padding: 5px 8px 6px; position: relative; overflow: hidden; min-height: 0;
     }
     .felt-watermark {
       position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 0;
     }
     .felt-watermark span {
-      font-size: 5.5rem; font-weight: 900; color: rgba(212, 175, 55, 0.045);
-      border: 3px solid rgba(212, 175, 55, 0.05); border-radius: 24px; padding: 6px 26px;
+      font-size: 5rem; font-weight: 900; color: rgba(212, 175, 55, 0.045);
+      border: 3px solid rgba(212, 175, 55, 0.05); border-radius: 22px; padding: 4px 24px;
     }
 
     /* Opponents Perimeter */
     .opponents-ring {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; z-index: 2; min-height: 58px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; z-index: 2; min-height: 50px;
     }
     .opp-pod {
       background: var(--panel); border: 1.5px solid rgba(255,255,255,0.12);
-      border-radius: 10px; padding: 4px 8px; min-width: 78px; max-width: 112px;
-      display: flex; flex-direction: column; align-items: center; position: relative;
+      border-radius: 10px; padding: 4px 7px; min-width: 74px; max-width: 112px;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .opp-pod.turn { border-color: var(--gold-bright); box-shadow: 0 0 12px rgba(243,207,85,0.38); }
+    .opp-pod.turn { border-color: var(--gold-bright); box-shadow: 0 0 11px rgba(243,207,85,0.4); }
     .opp-pod.dropped { opacity: 0.48; }
     .opp-top { display: flex; align-items: center; gap: 4px; width: 100%; justify-content: center; }
-    .opp-name { font-size: 0.7rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
-    .opp-meta { font-size: 0.65rem; color: var(--muted); margin-top: 2px; display: flex; gap: 5px; }
+    .opp-name { font-size: 0.68rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
+    .opp-meta { font-size: 0.63rem; color: var(--muted); margin-top: 1px; display: flex; gap: 4px; }
     .opp-cards-badge { color: var(--gold-bright); font-weight: 800; }
 
-    /* Center Piles & Upright Peeking Joker */
+    /* Center Piles & Upright Peeking Round Joker */
     .center-stage {
-      z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     }
     .round-strip {
-      display: flex; align-items: center; gap: 8px; font-size: 0.73rem;
-      background: rgba(0,0,0,0.45); padding: 4px 11px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.25);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 0.71rem;
+      background: rgba(0,0,0,0.5); padding: 3px 10px; border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.28);
     }
     .timer-pill { color: var(--gold-bright); font-weight: 800; }
     .piles-row {
-      display: flex; align-items: center; justify-content: center; gap: 22px; margin: 2px 0;
+      display: flex; align-items: flex-start; justify-content: center; gap: 26px; margin: 2px 0;
     }
     .pile-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
-    .pile-label { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .pile-label { font-size: 0.65rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
 
     /* Playing Cards */
     .card {
-      width: 56px; height: 80px; border-radius: 8px; background: var(--ivory);
+      width: 55px; height: 78px; border-radius: 8px; background: var(--ivory);
       border: 1.5px solid var(--ivory-border); color: var(--ink);
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 4px 5px; font-weight: 800; position: relative;
+      padding: 4px 5px; font-weight: 800; position: relative; flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(0,0,0,0.45); cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -233,69 +244,80 @@
       display: grid; place-items: center;
     }
     .card.back::after {
-      content: "S"; font-size: 1.35rem; font-weight: 900;
+      content: "S"; font-size: 1.3rem; font-weight: 900;
       border: 1.5px solid rgba(212,175,55,0.45); border-radius: 6px; padding: 2px 8px;
     }
-    .card .c-top { font-size: 0.82rem; line-height: 1; }
-    .card .c-mid { font-size: 1.2rem; align-self: center; line-height: 1; }
-    .card .c-bot { font-size: 0.72rem; align-self: flex-end; line-height: 1; transform: rotate(180deg); }
+    .card .c-top { font-size: 0.8rem; line-height: 1; }
+    .card .c-mid { font-size: 1.15rem; align-self: center; line-height: 1; }
+    .card .c-bot { font-size: 0.7rem; align-self: flex-end; line-height: 1; transform: rotate(180deg); }
     .card.is-joker { box-shadow: inset 0 0 0 1.5px var(--gold), 0 4px 10px rgba(0,0,0,0.45); }
     .joker-star {
-      position: absolute; top: 3px; right: 4px; font-size: 0.62rem;
-      background: var(--gold); color: #111; border-radius: 4px; padding: 0 3px; font-weight: 900;
+      position: absolute; top: 2px; right: 2px; font-size: 0.5rem; letter-spacing: 0.2px;
+      background: var(--gold); color: #111; border-radius: 3px; padding: 1px 3px; font-weight: 900;
     }
 
-    /* Upright Peeking Round Joker under Draw Deck */
-    .deck-stack { position: relative; width: 64px; height: 102px; display: flex; justify-content: center; }
+    /* Upright Peeking Round Joker Clearly Marked JOKER */
+    .deck-stack { position: relative; width: 66px; height: 108px; display: flex; justify-content: center; cursor: pointer; }
     .deck-stack .card.back { position: relative; z-index: 2; }
     .peeking-joker {
       position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 52px; height: 42px; border-radius: 0 0 7px 7px; background: var(--ivory);
-      border: 1.5px solid var(--gold); z-index: 1; display: flex; align-items: flex-end;
-      justify-content: space-between; padding: 3px 5px; font-weight: 900; font-size: 0.76rem;
-      color: var(--ink); box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      width: 58px; height: 48px; border-radius: 0 0 8px 8px; background: var(--ivory);
+      border: 2px solid var(--gold); z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 2px 4px 3px; font-weight: 900; color: var(--ink);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.55);
     }
     .peeking-joker.red { color: var(--crimson); }
-    .peeking-joker small { font-size: 0.56rem; background: var(--gold); color: #111; padding: 1px 3px; border-radius: 3px; }
+    .peeking-joker .peek-rank { font-size: 0.84rem; line-height: 1.05; }
+    .peeking-joker .peek-tag {
+      font-size: 0.52rem; background: var(--gold); color: #111;
+      padding: 1px 4px; border-radius: 3px; font-weight: 900; letter-spacing: 0.5px; margin-top: 1px;
+    }
 
     .pile-clickable.ready {
       outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 9px;
     }
+    .pile-clickable.match-ready {
+      outline: 2.5px solid var(--green); outline-offset: 3px; border-radius: 9px;
+    }
     .hint-bar {
-      font-size: 0.74rem; color: var(--gold-bright); text-align: center; min-height: 18px; font-weight: 600;
+      font-size: 0.72rem; color: var(--gold-bright); text-align: center; min-height: 17px; font-weight: 600; padding: 0 6px;
     }
 
-    /* Player Hand Zone (Non-enlarging multi-select!) */
+    /* Player Hand Zone (Non-enlarging multi-card selection) */
     .my-zone {
       z-index: 3; background: var(--panel); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 8px 8px 9px; display: flex; flex-direction: column; gap: 7px;
+      border-radius: 13px; padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 6px;
     }
-    .my-zone.my-turn { border-color: var(--gold); box-shadow: 0 0 16px rgba(212,175,55,0.2); }
-    .my-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; }
+    .my-zone.my-turn { border-color: var(--gold); box-shadow: 0 0 15px rgba(212,175,55,0.2); }
+    .my-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; gap: 6px; }
     .pts-pill {
       background: rgba(212,175,55,0.16); border: 1px solid var(--gold);
-      color: var(--gold-bright); padding: 2px 9px; border-radius: 999px; font-weight: 800;
+      color: var(--gold-bright); padding: 2px 8px; border-radius: 999px; font-weight: 800; white-space: nowrap;
     }
     .hand-row {
-      display: flex; justify-content: center; align-items: center; gap: 5px;
-      padding: 8px 2px 2px; min-height: 92px; overflow-x: auto;
+      display: flex; justify-content: center; align-items: center; gap: 4px;
+      padding: 9px 2px 2px; min-height: 89px; overflow-x: auto;
     }
-    /* Non-enlarging selection: exact same width/height, zero scale(), crisp lift + gold border */
     .hand-row .card.selected {
       transform: translateY(-9px);
       border: 2px solid var(--gold-bright);
-      box-shadow: 0 0 0 2px rgba(243,207,85,0.4), 0 8px 14px rgba(0,0,0,0.6);
+      box-shadow: 0 0 0 2px rgba(243,207,85,0.42), 0 8px 14px rgba(0,0,0,0.6);
     }
-    .action-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .action-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .act-btn {
-      padding: 8px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.07); color: var(--text); font-weight: 700;
-      font-size: 0.74rem; cursor: pointer;
+      padding: 8px 3px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07); color: var(--text); font-weight: 800;
+      font-size: 0.71rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .act-btn:disabled { opacity: 0.34; cursor: not-allowed; }
     .act-btn.show-btn { background: linear-gradient(135deg, #22c55e, #15803d); border: none; color: #fff; }
-    .act-btn.drop-btn { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
     .act-btn.swap-btn { border-color: var(--gold); color: var(--gold-bright); }
+    .act-btn.match-btn {
+      background: linear-gradient(135deg, #f3cf55, #c89d24); border: none; color: #111317;
+      box-shadow: 0 0 10px rgba(243,207,85,0.45);
+    }
+    .act-btn.drop-btn { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
 
     /* Modals & Zero-Scroll End Screens */
     .modal-backdrop {
@@ -306,51 +328,67 @@
     .modal-card {
       width: 100%; max-width: 440px; max-height: 88dvh; background: #141a21;
       border: 1.5px solid rgba(212,175,55,0.35); border-radius: 16px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+      padding: 13px; display: flex; flex-direction: column; gap: 9px; overflow: hidden;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; }
-    .modal-head h3 { margin: 0; font-size: 1rem; color: var(--gold-bright); }
-    .modal-body { overflow-y: auto; font-size: 0.8rem; line-height: 1.45; color: #d5dce4; }
-    .score-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    .modal-head h3 { margin: 0; font-size: 0.98rem; color: var(--gold-bright); }
+    .modal-body { overflow-y: auto; font-size: 0.79rem; line-height: 1.45; color: #d5dce4; }
+    .score-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
     .score-table th, .score-table td {
       padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left;
     }
     .meme-banner {
       background: rgba(212,175,55,0.13); border: 1px solid var(--gold);
-      border-radius: 10px; padding: 8px 10px; text-align: center;
-      font-weight: 800; color: var(--gold-bright); font-size: 0.84rem;
+      border-radius: 10px; padding: 7px 10px; text-align: center;
+      font-weight: 800; color: var(--gold-bright); font-size: 0.82rem;
     }
 
-    /* Auto-Closing Chat Drawer */
+    /* Categorized Auto-Closing Chat Drawer (Telugu | Rajini | Saved) */
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none;
       align-items: flex-end; justify-content: center; z-index: 45;
     }
     .drawer-backdrop.open { display: flex; }
     .chat-drawer {
       width: 100%; max-width: 480px; background: #151c24;
       border-top: 1.5px solid var(--gold); border-radius: 16px 16px 0 0;
-      padding: 12px 12px calc(12px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 8px;
+      padding: 11px 12px calc(11px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 8px;
     }
-    .meme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 210px; overflow-y: auto; }
+    .chat-tabs { display: flex; gap: 6px; }
+    .chat-tab {
+      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05); color: var(--muted); font-weight: 800; font-size: 0.76rem; cursor: pointer;
+    }
+    .chat-tab.active {
+      border-color: var(--gold); background: rgba(212,175,55,0.16); color: var(--gold-bright);
+    }
+    .meme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 195px; overflow-y: auto; }
     .meme-btn {
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
       border-radius: 8px; padding: 7px 8px; color: var(--text); font-size: 0.74rem;
       text-align: left; cursor: pointer; line-height: 1.25;
     }
-    .meme-btn small { display: block; color: var(--gold); font-size: 0.63rem; font-weight: 700; }
+    .meme-btn small { display: block; color: var(--gold); font-size: 0.61rem; font-weight: 700; margin-bottom: 2px; }
+    .saved-item {
+      display: flex; align-items: stretch; gap: 4px; grid-column: span 2;
+    }
+    .saved-item .meme-btn { flex: 1; }
+    .del-saved-btn {
+      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.35);
+      color: #fca5a5; border-radius: 8px; padding: 0 10px; cursor: pointer; font-weight: 800;
+    }
 
     /* Centered 3-Second Toast */
     .center-toast {
       position: fixed; top: 46%; left: 50%; transform: translate(-50%, -50%) scale(0.92);
       background: rgba(14, 18, 24, 0.96); border: 2px solid var(--gold-bright);
-      border-radius: 14px; padding: 12px 18px; text-align: center; z-index: 60;
+      border-radius: 14px; padding: 11px 18px; text-align: center; z-index: 60;
       max-width: 86vw; box-shadow: 0 14px 36px rgba(0,0,0,0.75);
       pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .center-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .center-toast .who { font-size: 0.72rem; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
-    .center-toast .line { font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .center-toast .line { font-size: 0.95rem; font-weight: 800; color: #fff; }
   </style>
 </head>
 <body>
@@ -365,15 +403,15 @@
       <div class="top-actions">
         <button class="icon-btn" id="themeBtn" title="Switch Felt">Felt</button>
         <button class="icon-btn" id="rulesBtn">Rules</button>
-        <button class="icon-btn gold" id="chatToggleBtn" style="display:none;">Memes</button>
+        <button class="icon-btn gold" id="chatToggleBtn" style="display:none;">Chat</button>
         <button class="icon-btn" id="leaveBtn" style="display:none;">Exit</button>
       </div>
     </header>
 
-    <!-- VIEW 1: LOBBY -->
+    <!-- VIEW 1: ZERO-SCROLL LOBBY -->
     <section id="lobbyView" class="view active">
       <div class="lobby-wrap">
-        <!-- Player Profile Box -->
+        <!-- Player Profile Strip -->
         <div class="hero-card">
           <div class="profile-row">
             <div class="avatar-pill" id="lobbyAvatar">🕶️</div>
@@ -385,10 +423,24 @@
           </div>
         </div>
 
-        <!-- Create Friends Room (Zero Bots by Default) -->
+        <!-- Join Friends Room (Top Position, Zero Overflow on Mobile) -->
         <div class="box-card">
-          <div style="font-weight:800; font-size:0.92rem; color:var(--gold-bright);">Play Live with Friends</div>
-          <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Real friends only — share your 4-digit room code or WhatsApp link.</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; font-size:0.84rem; color:var(--gold-bright);">Join Friend's Table</span>
+            <span style="font-size:0.68rem; color:var(--muted);">Enter 4-digit code</span>
+          </div>
+          <div class="join-row">
+            <input type="text" id="joinCodeInput" maxlength="4" placeholder="CODE" inputmode="numeric" />
+            <button class="join-btn-inline" id="joinRoomBtn">Join Table</button>
+          </div>
+        </div>
+
+        <!-- Create Friends Room -->
+        <div class="box-card">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px;">
+            <span style="font-weight:800; font-size:0.86rem; color:var(--gold-bright);">Create Friends Room</span>
+            <span style="font-size:0.66rem; color:var(--muted);">2–4 seats: 1 Deck · 5–8: 2 Decks</span>
+          </div>
           <div class="grid-2">
             <div class="field">
               <label>Cards per Hand</label>
@@ -399,17 +451,27 @@
             </div>
             <div class="field">
               <label>Target Score</label>
-              <select id="cfgTarget">
-                <option value="100" selected>100 Points</option>
-                <option value="150">150 Points</option>
-                <option value="200">200 Points</option>
-              </select>
+              <div class="inline-target">
+                <select id="cfgTarget">
+                  <option value="50">50 Points</option>
+                  <option value="100" selected>100 Points</option>
+                  <option value="150">150 Points</option>
+                  <option value="200">200 Points</option>
+                  <option value="250">250 Points</option>
+                  <option value="custom">Custom...</option>
+                </select>
+                <input type="number" id="cfgCustomTarget" min="20" max="1000" value="120" placeholder="Pts" style="display:none;" />
+              </div>
             </div>
             <div class="field">
               <label>Turn Timer</label>
               <select id="cfgTimer">
-                <option value="30">30 Seconds</option>
-                <option value="45" selected>45 Seconds</option>
+                <option value="10">10 Seconds</option>
+                <option value="15">15 Seconds</option>
+                <option value="20">20 Seconds</option>
+                <option value="30" selected>30 Seconds</option>
+                <option value="45">45 Seconds</option>
+                <option value="60">60 Seconds</option>
                 <option value="0">No Timer</option>
               </select>
             </div>
@@ -422,32 +484,24 @@
               </select>
             </div>
           </div>
-          <button class="btn-primary" id="createRoomBtn">Create Friends Room</button>
-        </div>
-
-        <!-- Join Friends Room -->
-        <div class="box-card">
-          <div style="font-weight:800; font-size:0.88rem;">Have a Room Code?</div>
-          <div class="join-row">
-            <input type="text" id="joinCodeInput" maxlength="4" placeholder="CODE" inputmode="numeric" />
-            <button class="btn-primary" id="joinRoomBtn" style="margin-top:0; width:auto; padding:0 18px;">Join Table</button>
+          <div class="lobby-cta-row">
+            <button class="btn-primary" id="createRoomBtn" style="flex:1.5;">Create Friends Room</button>
+            <button class="btn-secondary" id="soloPracticeBtn" style="flex:1;">Solo vs Bots</button>
           </div>
         </div>
 
-        <!-- Optional Solo Practice -->
-        <button class="btn-secondary" id="soloPracticeBtn">Solo Practice (vs Bots)</button>
-
-        <!-- Utility Modals Strip -->
-        <div class="quick-links">
-          <button class="pill-link" data-info="howto">How to Play</button>
-          <button class="pill-link" data-info="faq">FAQ & Rules</button>
-          <button class="pill-link" data-info="changelog">v2.0 Live</button>
-          <button class="pill-link" id="shareAppBtn">Share Site</button>
-          <button class="pill-link" id="bugBtn">Report Bug</button>
-        </div>
-
-        <div class="disclaimer">
-          Free Social Play · Virtual points carry zero monetary value and cannot be wagered or redeemed. Profile data stays stored locally on your device.
+        <!-- Utility Modals Strip + Disclaimer -->
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="quick-links">
+            <button class="pill-link" data-info="howto">How to Play</button>
+            <button class="pill-link" data-info="faq">FAQ & Decks</button>
+            <button class="pill-link" data-info="changelog">v2.1 Live</button>
+            <button class="pill-link" id="shareAppBtn">Share</button>
+            <button class="pill-link" id="bugBtn">Report Bug</button>
+          </div>
+          <div class="disclaimer">
+            Free Social Play · Virtual points carry zero cash value. Profile & saved chats stay on your device.
+          </div>
         </div>
       </div>
     </section>
@@ -464,17 +518,17 @@
           </div>
         </div>
 
-        <div style="font-size:0.76rem; color:var(--muted); text-align:center;" id="waitRuleSummary"></div>
+        <div style="font-size:0.74rem; color:var(--gold-bright); text-align:center; font-weight:700;" id="waitRuleSummary"></div>
 
         <div class="seat-list" id="waitSeatList"></div>
 
-        <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-direction:column; gap:7px;">
           <div style="display:flex; gap:8px;" id="hostBotControls">
             <button class="btn-secondary" id="addBotBtn">+ Optional Bot</button>
             <button class="btn-secondary" id="removeBotBtn">Remove Bot</button>
           </div>
-          <button class="btn-primary" id="startMatchBtn" style="margin-top:0;">Start Game</button>
-          <div id="guestWaitNote" style="text-align:center; font-size:0.78rem; color:var(--muted); display:none;">
+          <button class="btn-primary" id="startMatchBtn">Start Game</button>
+          <div id="guestWaitNote" style="text-align:center; font-size:0.76rem; color:var(--muted); display:none;">
             Waiting for the room host to deal Round 1...
           </div>
         </div>
@@ -489,14 +543,14 @@
         <!-- Opponents Perimeter -->
         <div class="opponents-ring" id="opponentsRing"></div>
 
-        <!-- Center Deck, Upright Peeking Joker & Open Pile -->
+        <!-- Center Deck, Upright Peeking JOKER & Open Pile -->
         <div class="center-stage">
           <div class="round-strip">
             <span id="roundLabel">R1</span>
             <span>·</span>
-            <span id="jokerLabel">Joker: -</span>
+            <span id="jokerLabel" style="color:var(--gold-bright); font-weight:800;">Joker: -</span>
             <span>·</span>
-            <span id="deckCountLabel">Deck: 0</span>
+            <span id="deckCountLabel">1 Deck</span>
             <span id="timerDisplay" class="timer-pill"></span>
           </div>
 
@@ -506,15 +560,15 @@
               <div class="deck-stack pile-clickable" id="drawDeckTap">
                 <div class="card back"></div>
                 <div class="peeking-joker" id="peekingJokerCard">
-                  <span id="peekRank">A♠</span>
-                  <small>0 PT</small>
+                  <span class="peek-rank" id="peekRank">A♠</span>
+                  <span class="peek-tag">JOKER · 0</span>
                 </div>
               </div>
-              <span class="pile-label">Draw Deck</span>
+              <span class="pile-label" id="jokerPileCaption">Draw Deck</span>
             </div>
 
             <!-- Open Discard Pile -->
-            <div class="pile-slot">
+            <div class="pile-slot" style="padding-top:10px;">
               <div id="openPileTap" class="pile-clickable"></div>
               <span class="pile-label" id="openPileLabel">Open Card</span>
             </div>
@@ -528,7 +582,7 @@
           <div class="my-header">
             <span id="myTurnStatus" style="font-weight:700;">Your Hand</span>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button class="icon-btn" id="sortHandBtn" style="padding:2px 8px; font-size:0.7rem;">Sort</button>
+              <button class="icon-btn" id="sortHandBtn" style="padding:3px 9px; font-size:0.71rem;">Sort (0→K)</button>
               <span class="pts-pill" id="myPtsPill">0 pts</span>
             </div>
           </div>
@@ -536,19 +590,19 @@
           <div class="action-bar">
             <button class="act-btn show-btn" id="actShowBtn">SHOW</button>
             <button class="act-btn swap-btn" id="actDrawDeckBtn">Drop & Deck</button>
-            <button class="act-btn swap-btn" id="actPickOpenBtn">Drop & Open</button>
-            <button class="act-btn drop-btn" id="actPackBtn">Drop (+10)</button>
+            <button class="act-btn swap-btn" id="actOpenOrMatchBtn">Drop & Open</button>
+            <button class="act-btn drop-btn" id="actPackBtn">Pack (+10)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROUND / MATCH END ZERO-SCROLL MODAL -->
+    <!-- ROUND / MATCH END MODAL -->
     <div class="modal-backdrop" id="roundModal">
       <div class="modal-card">
         <div class="modal-head">
           <h3 id="roundModalTitle">Round Result</h3>
-          <span id="roundModalSub" style="font-size:0.74rem; color:var(--muted);"></span>
+          <span id="roundModalSub" style="font-size:0.74rem; color:var(--gold-bright); font-weight:700;"></span>
         </div>
         <div class="meme-banner" id="roundMemeBanner"></div>
         <div class="modal-body">
@@ -561,7 +615,7 @@
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn-secondary" id="reEntryBtn" style="display:none;">Re-Enter Table</button>
-          <button class="btn-primary" id="nextRoundBtn" style="margin-top:0;">Deal Next Round</button>
+          <button class="btn-primary" id="nextRoundBtn">Deal Next Round</button>
         </div>
       </div>
     </div>
@@ -582,7 +636,7 @@
             <label>Pick Avatar</label>
             <div id="avatarGrid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
           </div>
-          <button class="btn-primary" id="saveProfileBtn" style="margin-top:2px;">Save Profile</button>
+          <button class="btn-primary" id="saveProfileBtn">Save Profile</button>
           <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); width:100%;" />
           <div style="display:flex; gap:6px;">
             <button class="btn-secondary" id="exportProfBtn">Export JSON</button>
@@ -594,7 +648,7 @@
       </div>
     </div>
 
-    <!-- INFO MODAL (How to Play / FAQ / Changelog) -->
+    <!-- INFO MODAL -->
     <div class="modal-backdrop" id="infoModal">
       <div class="modal-card">
         <div class="modal-head">
@@ -605,16 +659,25 @@
       </div>
     </div>
 
-    <!-- AUTO-CLOSING MEME & RAJINI CHAT DRAWER -->
+    <!-- CATEGORIZED AUTO-CLOSING CHAT DRAWER (Telugu | Rajini | Saved) -->
     <div class="drawer-backdrop" id="chatDrawerBackdrop">
       <div class="chat-drawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:0.86rem; color:var(--gold-bright);">Table Dialogues & Telugu Memes</strong>
+          <strong style="font-size:0.86rem; color:var(--gold-bright);">Table Chat & Dialogues</strong>
           <button class="icon-btn" id="closeChatBtn">Close</button>
         </div>
+
+        <div class="chat-tabs">
+          <button class="chat-tab active" data-tab="telugu">Telugu</button>
+          <button class="chat-tab" data-tab="rajini">Rajini</button>
+          <button class="chat-tab" data-tab="saved" id="savedTabBtn">Saved ★</button>
+        </div>
+
         <div class="meme-grid" id="memeGrid"></div>
+
         <div style="display:flex; gap:6px;">
-          <input type="text" id="customChatInput" maxlength="60" placeholder="Quick message to table..." style="flex:1; background:rgba(0,0,0,0.4); color:#fff; border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:8px; font-size:0.8rem;" />
+          <input type="text" id="customChatInput" maxlength="65" placeholder="Type message or save custom line..." style="flex:1; min-width:0; background:rgba(0,0,0,0.45); color:#fff; border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:8px; font-size:0.79rem;" />
+          <button class="icon-btn" id="saveCustomChatBtn" title="Save to Saved Tab">+ Save</button>
           <button class="icon-btn gold" id="sendCustomChatBtn">Send</button>
         </div>
       </div>
@@ -627,7 +690,7 @@
     </div>
   </div>
 
-  <!-- Firebase Live Multiplayer + Game Engine -->
+  <!-- Firebase Live Multiplayer + Complete Least Count Engine -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -648,17 +711,26 @@
     const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
     const BOT_NAMES = ["Raju Bhai", "Chintu", "Vikram", "Karthik", "Surya", "Prabhu", "Deva"];
 
-    const MEMES = [
-      { tag: "Telugu Meme", text: "Evadra nuvvu, intha talented ga unnav?!" },
-      { tag: "Telugu Meme", text: "Thaggedhe Le! 🔥" },
-      { tag: "Telugu Meme", text: "Aipoyindi… antha aipoyindi!" },
-      { tag: "Telugu Meme", text: "Idhi realisation! Mind block!" },
-      { tag: "Telugu Meme", text: "ilaanti twist expect cheyaledhu kadha?" },
-      { tag: "Telugu Meme", text: "Konchem chusi aadandra babu!" },
-      { tag: "Rajini Style", text: "Naan oru thadava sonna, nooru thadava sonna madhiri!" },
-      { tag: "Rajini Style", text: "Singam single-aa dhaan varum! 🦁" },
-      { tag: "Rajini Style", text: "Cool… sangathe mudichidalam!" },
-      { tag: "Rajini Style", text: "Kanna, late-aa vandhaalum latest-aa varuven!" }
+    const TELUGU_CHATS = [
+      "Evadra nuvvu, intha talented ga unnav?!",
+      "Thaggedhe Le! 🔥",
+      "Aipoyindi… antha aipoyindi!",
+      "Idhi realisation! Mind block!",
+      "Ilaanti twist expect cheyaledhu kadha?",
+      "Konchem chusi aadandra babu!",
+      "Emaindi ra, silent aipoyav? 👀",
+      "Aata ippude modalaindi!"
+    ];
+
+    const RAJINI_CHATS = [
+      "Naan oru thadava sonna, nooru thadava sonna madhiri!",
+      "Singam single-aa dhaan varum! 🦁",
+      "Cool… sangathe mudichidalam!",
+      "Kanna, late-aa vandhaalum latest-aa varuven!",
+      "Hukum… Tiger ka Hukum! 🔥",
+      "En vazhi, thani vazhi! 🕶️",
+      "Chumma adhirudhu la!",
+      "Magizhchi! ✨"
     ];
 
     const CLEAN_SHOW_QUOTES = [
@@ -680,8 +752,10 @@
       theme: "slate",
       matches: 0,
       wins: 0,
-      cleanShows: 0
+      cleanShows: 0,
+      savedChats: []
     };
+    if (!Array.isArray(profile.savedChats)) profile.savedChats = [];
     if (profile.theme === "pine") document.body.classList.add("theme-pine");
 
     // Runtime State
@@ -695,13 +769,18 @@
     let selectedCardIds = new Set();
     let lastToastId = null;
     let resetArmed = false;
+    let packArmed = false;
+    let packArmTimer = null;
+    let activeChatTab = "telugu";
+    let observedTurnKey = "";
+    let localTurnStartMs = 0;
     let pendingAutoJoinCode = new URLSearchParams(window.location.search).get("room")?.trim() || null;
 
-    // Helpers
     const $ = (id) => document.getElementById(id);
     const cleanFB = (obj) => JSON.parse(JSON.stringify(obj));
     const isRedSuit = (s) => s === "♥" || s === "♦";
 
+    // Card Points & Sort Weight (Round Joker = 0, always lowest!)
     function cardPoints(card, jokerRank) {
       if (!card) return 0;
       if (card.rank === jokerRank) return 0;
@@ -714,17 +793,26 @@
       return (hand || []).reduce((sum, c) => sum + cardPoints(c, jokerRank), 0);
     }
 
+    function cardSortWeight(card, jokerRank) {
+      if (card.rank === jokerRank) return 0; // Jokers always come first on far left!
+      return RANKS.indexOf(card.rank) + 1;   // A=1, 2=2 ... 10=10, J=11, Q=12, K=13
+    }
+
+    // Decks scale dynamically based on actual occupied active seats (2-4 -> 1 Deck, 5-8 -> 2 Decks)
+    function decksForOccupiedSeats(occupiedCount) {
+      return occupiedCount >= 5 ? 2 : 1;
+    }
+
     function buildDeck(deckCount) {
       const cards = [];
       let uidCounter = 1;
       for (let d = 0; d < deckCount; d++) {
         for (const s of SUITS) {
           for (const r of RANKS) {
-            cards.push({ id: `c${d}_${uidCounter++}_${Math.random().toString(36).slice(2,5)}`, rank: r, suit: s });
+            cards.push({ id: `c${d}_${uidCounter++}_${Math.random().toString(36).slice(2, 5)}`, rank: r, suit: s });
           }
         }
       }
-      // Honest Fisher-Yates shuffle
       for (let i = cards.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -743,6 +831,21 @@
       $("lobbyStats").textContent = `Matches: ${profile.matches} · Wins: ${profile.wins} · Clean Shows: ${profile.cleanShows}`;
     }
     renderLobbyProfile();
+
+    // Toggle Custom Target Input
+    $("cfgTarget").onchange = () => {
+      const isCustom = $("cfgTarget").value === "custom";
+      $("cfgCustomTarget").style.display = isCustom ? "block" : "none";
+      if (isCustom) $("cfgCustomTarget").focus();
+    };
+
+    function readConfiguredTarget() {
+      if ($("cfgTarget").value === "custom") {
+        const v = parseInt($("cfgCustomTarget").value, 10);
+        return Math.max(20, Math.min(1000, isNaN(v) ? 100 : v));
+      }
+      return parseInt($("cfgTarget").value, 10);
+    }
 
     // Initialize Firebase
     try {
@@ -775,7 +878,7 @@
       $("netText").textContent = "Offline Only";
     }
 
-    // Toast Display (3 Seconds Centered)
+    // 3-Second Centered Toast
     let toastTimer = null;
     function showToast(who, line) {
       $("toastWho").textContent = who;
@@ -785,7 +888,6 @@
       toastTimer = setTimeout(() => $("centerToast").classList.remove("show"), 3000);
     }
 
-    // View Switcher
     function switchView(viewId) {
       ["lobbyView", "waitView", "gameView"].forEach((v) => {
         $(v).classList.toggle("active", v === viewId);
@@ -814,7 +916,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.className = "icon-btn" + (profile.avatar === av ? " gold" : "");
-        b.style.fontSize = "1.2rem";
+        b.style.fontSize = "1.15rem";
         b.textContent = av;
         b.onclick = () => {
           profile.avatar = av;
@@ -857,7 +959,9 @@
         try {
           const data = JSON.parse(reader.result);
           profile = { ...profile, ...data };
+          if (!Array.isArray(profile.savedChats)) profile.savedChats = [];
           saveProfile();
+          renderChatTabContent();
           showToast("Profile Restored", `Welcome back, ${profile.name}!`);
           $("profileModal").classList.remove("open");
         } catch {
@@ -874,22 +978,22 @@
         return;
       }
       localStorage.removeItem(STORE_KEY);
-      profile = { name: "", avatar: "🕶️", theme: "slate", matches: 0, wins: 0, cleanShows: 0 };
+      profile = { name: "", avatar: "🕶️", theme: "slate", matches: 0, wins: 0, cleanShows: 0, savedChats: [] };
       saveProfile();
+      renderChatTabContent();
       resetArmed = false;
       $("resetDataBtn").textContent = "Reset Local Stats";
       $("profileModal").classList.remove("open");
-      showToast("Reset Complete", "Local stats cleared.");
+      showToast("Reset Complete", "Local stats & saved chats cleared.");
     };
 
-    // Theme Switch
     $("themeBtn").onclick = () => {
       document.body.classList.toggle("theme-pine");
       profile.theme = document.body.classList.contains("theme-pine") ? "pine" : "slate";
       saveProfile();
     };
 
-    // Hydrate Firebase State (restores stripped empty arrays)
+    // Hydrate Firebase State
     function hydrateState(raw) {
       if (!raw) return null;
       const s = { ...raw };
@@ -916,17 +1020,17 @@
       await set(ref(db, `rooms/${currentRoomCode}`), cleanFB(nextState));
     }
 
-    // Create Friends Online Room (Zero Bots Automatically)
+    // Create Friends Online Room
     $("createRoomBtn").onclick = () => {
       ensureNamedThen(async () => {
         if (!isFirebaseReady) {
-          showToast("Connecting...", "Wait a moment for Live Ready status, or check Firebase Rules.");
+          showToast("Connecting...", "Wait a moment for Live Ready status.");
           return;
         }
         const code = String(Math.floor(1000 + Math.random() * 9000));
         const cfg = {
           handSize: parseInt($("cfgCards").value, 10),
-          targetScore: parseInt($("cfgTarget").value, 10),
+          targetScore: readConfiguredTarget(),
           turnTimer: parseInt($("cfgTimer").value, 10),
           maxSeats: parseInt($("cfgMax").value, 10)
         };
@@ -938,21 +1042,12 @@
           seatOrder: [myUid],
           players: {
             [myUid]: {
-              uid: myUid,
-              name: profile.name,
-              avatar: profile.avatar,
-              seat: 0,
-              isBot: false,
-              totalScore: 0,
-              out: false,
-              dropped: false,
-              turnsTaken: 0,
-              timeouts: 0,
-              lastDelta: 0,
-              hand: []
+              uid: myUid, name: profile.name, avatar: profile.avatar, seat: 0,
+              isBot: false, totalScore: 0, out: false, dropped: false,
+              turnsTaken: 0, timeouts: 0, lastDelta: 0, hand: []
             }
           },
-          game: { phase: "waiting", round: 0 }
+          game: { phase: "waiting", round: 0, turnSeq: 0 }
         };
         try {
           mode = "online";
@@ -976,10 +1071,13 @@
       }
       ensureNamedThen(() => joinOnlineRoom(code));
     };
+    $("joinCodeInput").onkeydown = (e) => {
+      if (e.key === "Enter") $("joinRoomBtn").click();
+    };
 
     async function joinOnlineRoom(code) {
       if (!isFirebaseReady) {
-        showToast("Connecting...", "Still signing in to live server — try again in 2 seconds.");
+        showToast("Connecting...", "Still signing in — try again in 2 seconds.");
         return;
       }
       try {
@@ -996,22 +1094,13 @@
             return;
           }
           if (data.seatOrder.length >= data.config.maxSeats) {
-            showToast("Table Full", "All seats in this room are taken.");
+            showToast("Table Full", "All seats in this room are occupied.");
             return;
           }
           data.players[myUid] = {
-            uid: myUid,
-            name: profile.name,
-            avatar: profile.avatar,
-            seat: data.seatOrder.length,
-            isBot: false,
-            totalScore: 0,
-            out: false,
-            dropped: false,
-            turnsTaken: 0,
-            timeouts: 0,
-            lastDelta: 0,
-            hand: []
+            uid: myUid, name: profile.name, avatar: profile.avatar, seat: data.seatOrder.length,
+            isBot: false, totalScore: 0, out: false, dropped: false,
+            turnsTaken: 0, timeouts: 0, lastDelta: 0, hand: []
           };
           data.seatOrder.push(myUid);
           await set(ref(db, `rooms/${code}`), cleanFB(data));
@@ -1022,7 +1111,7 @@
         subscribeToRoom(code);
       } catch (err) {
         console.error(err);
-        showToast("Join Failed", "Could not read room — verify Firebase Database Rules.");
+        showToast("Join Failed", "Could not read room — verify Firebase Rules.");
       }
     }
 
@@ -1040,15 +1129,15 @@
       });
     }
 
-    // Solo Practice Mode (Offline Bots)
+    // Solo Practice Mode
     $("soloPracticeBtn").onclick = () => {
       ensureNamedThen(() => {
         mode = "solo";
         currentRoomCode = "SOLO";
         const cfg = {
           handSize: parseInt($("cfgCards").value, 10),
-          targetScore: parseInt($("cfgTarget").value, 10),
-          turnTimer: 0,
+          targetScore: readConfiguredTarget(),
+          turnTimer: parseInt($("cfgTimer").value, 10),
           maxSeats: 4
         };
         const players = {
@@ -1068,7 +1157,7 @@
         }
         roomState = hydrateState({
           code: "SOLO", hostUid: myUid, config: cfg, seatOrder: order, players,
-          game: { phase: "waiting", round: 0 }
+          game: { phase: "waiting", round: 0, turnSeq: 0 }
         });
         dealNewRound(1, true);
       });
@@ -1081,6 +1170,7 @@
       currentRoomCode = null;
       roomState = null;
       selectedCardIds.clear();
+      disarmPack();
       $("roundModal").classList.remove("open");
       window.history.replaceState({}, "", window.location.pathname);
       switchView("lobbyView");
@@ -1101,7 +1191,7 @@
       leaveTable();
     };
 
-    // Waiting Room Controls
+    // Waiting Room Actions
     function getInviteUrl() {
       return `${window.location.origin}${window.location.pathname}?room=${currentRoomCode}`;
     }
@@ -1123,18 +1213,8 @@
       const idx = roomState.seatOrder.length;
       const bId = "bot_" + Math.random().toString(36).slice(2, 7);
       roomState.players[bId] = {
-        uid: bId,
-        name: BOT_NAMES[idx % BOT_NAMES.length] + " (Bot)",
-        avatar: "🤖",
-        seat: idx,
-        isBot: true,
-        totalScore: 0,
-        out: false,
-        dropped: false,
-        turnsTaken: 0,
-        timeouts: 0,
-        lastDelta: 0,
-        hand: []
+        uid: bId, name: BOT_NAMES[idx % BOT_NAMES.length] + " (Bot)", avatar: "🤖", seat: idx,
+        isBot: true, totalScore: 0, out: false, dropped: false, turnsTaken: 0, timeouts: 0, lastDelta: 0, hand: []
       };
       roomState.seatOrder.push(bId);
       await pushRoomState(roomState);
@@ -1152,13 +1232,13 @@
     $("startMatchBtn").onclick = () => {
       if (!roomState || roomState.hostUid !== myUid) return;
       if (roomState.seatOrder.length < 2) {
-        showToast("Need 2+ Players", "Wait for at least one friend to join (or tap + Optional Bot).");
+        showToast("Need 2+ Players", "Wait for at least 1 friend to join (or tap + Optional Bot).");
         return;
       }
       dealNewRound(1, true);
     };
 
-    // Deal Round
+    // Deal New Round (Deck Count Determined Strictly by Occupied Active Seats!)
     async function dealNewRound(roundNum, resetTotals = false) {
       const s = cleanFB(roomState);
       if (resetTotals) {
@@ -1168,8 +1248,8 @@
         });
       }
       const activeIds = s.seatOrder.filter((id) => !s.players[id].out);
-      const useTwoDecks = activeIds.length >= 5 || (activeIds.length >= 4 && s.config.handSize === 7);
-      const deck = buildDeck(useTwoDecks ? 2 : 1);
+      const deckCountUsed = decksForOccupiedSeats(activeIds.length);
+      const deck = buildDeck(deckCountUsed);
 
       activeIds.forEach((id) => {
         s.players[id].hand = deck.splice(0, s.config.handSize);
@@ -1186,31 +1266,36 @@
 
       const jokerCard = deck.pop();
       const firstOpen = deck.pop();
-      const starterUid = activeIds[(roundNum - 1) % activeIds.length];
+      const startIndex = (roundNum - 1) % activeIds.length;
+      const starterUid = activeIds[startIndex];
 
       s.game = {
         phase: "playing",
         round: roundNum,
-        deckCountUsed: useTwoDecks ? 2 : 1,
+        deckCountUsed,
         jokerCard,
         jokerRank: jokerCard.rank,
         deck,
         discardPile: [firstOpen],
         lastBatch: [firstOpen],
         turnUid: starterUid,
-        turnDeadline: s.config.turnTimer > 0 ? Date.now() + s.config.turnTimer * 1000 : 0,
+        turnSeq: 1,
         banner: "",
         callerUid: null,
         cleanShow: false
       };
 
       selectedCardIds.clear();
+      disarmPack();
       await pushRoomState(s);
 
-      // Check immediate 0-point deal Auto Clean Show
-      const starterPts = handPoints(s.players[starterUid].hand, jokerCard.rank);
-      if (starterPts === 0) {
-        await executeShow(starterUid, true);
+      // Check if any dealt active player starts with natural 0 points (all Round Jokers)
+      for (let i = 0; i < activeIds.length; i++) {
+        const uid = activeIds[(startIndex + i) % activeIds.length];
+        if (handPoints(s.players[uid].hand, jokerCard.rank) === 0) {
+          await executeShow(uid, true);
+          break;
+        }
       }
     }
 
@@ -1229,8 +1314,46 @@
       return s.seatOrder.filter((id) => s.players[id] && !s.players[id].out && !s.players[id].dropped);
     }
 
-    // Core Turn Action: Drop Selected Same-Rank Cards & Pick from Deck or Open Card
-    async function executeSwapMove(actorUid, source) {
+    // CORE RULE 1: Free Same-Rank Match Drop (Discard Matching Rank onto Open Card WITHOUT Picking!)
+    async function executeMatchDrop(actorUid) {
+      if (!roomState || roomState.game.phase !== "playing") return;
+      if (roomState.game.turnUid !== actorUid) return;
+
+      const s = cleanFB(roomState);
+      const p = s.players[actorUid];
+      const topOpen = s.game.discardPile[s.game.discardPile.length - 1];
+      const chosen = p.hand.filter((c) => selectedCardIds.has(c.id));
+
+      if (!topOpen || chosen.length === 0) return;
+      const rank0 = chosen[0].rank;
+      if (!chosen.every((c) => c.rank === rank0) || rank0 !== topOpen.rank) {
+        showToast("Rank Must Match", `Select ${topOpen.rank} card(s) to free-drop without picking.`);
+        return;
+      }
+
+      // Discard matching rank cards — NO replacement card picked!
+      p.hand = p.hand.filter((c) => !selectedCardIds.has(c.id));
+      s.game.discardPile.push(...chosen);
+      s.game.lastBatch = chosen;
+      p.turnsTaken = (p.turnsTaken || 0) + 1;
+      p.timeouts = 0;
+      selectedCardIds.clear();
+      disarmPack();
+
+      // Auto Clean Show if player hits 0 points (or cleared all cards!)
+      if (p.hand.length === 0 || handPoints(p.hand, s.game.jokerRank) === 0) {
+        roomState = hydrateState(s);
+        await executeShow(actorUid, true);
+        return;
+      }
+
+      s.game.turnUid = nextActiveUid(s, actorUid);
+      s.game.turnSeq = (s.game.turnSeq || 1) + 1;
+      await pushRoomState(s);
+    }
+
+    // CORE RULE 2: Normal Drop & Pick (From Closed Draw Deck OR Previous Open Card)
+    async function executeSwapMove(actorUid, source, resetTimeoutCount = true) {
       if (!roomState || roomState.game.phase !== "playing") return;
       if (roomState.game.turnUid !== actorUid) return;
 
@@ -1247,7 +1370,6 @@
         return;
       }
 
-      // Remove chosen cards from hand
       p.hand = p.hand.filter((c) => !selectedCardIds.has(c.id));
 
       let pickedCard = null;
@@ -1255,7 +1377,6 @@
         if (s.game.discardPile.length === 0) return;
         pickedCard = s.game.discardPile.pop();
       } else {
-        // Reshuffle discard under top card if draw deck ran empty
         if (s.game.deck.length === 0 && s.game.discardPile.length > 1) {
           const topKeep = s.game.discardPile.pop();
           s.game.deck = s.game.discardPile;
@@ -1272,22 +1393,27 @@
       s.game.discardPile.push(...chosen);
       s.game.lastBatch = chosen;
       p.turnsTaken = (p.turnsTaken || 0) + 1;
+      if (resetTimeoutCount) p.timeouts = 0;
       selectedCardIds.clear();
+      disarmPack();
 
-      // Auto Clean Show at 0 points!
       if (handPoints(p.hand, s.game.jokerRank) === 0) {
         roomState = hydrateState(s);
         await executeShow(actorUid, true);
         return;
       }
 
-      const nxt = nextActiveUid(s, actorUid);
-      s.game.turnUid = nxt;
-      s.game.turnDeadline = s.config.turnTimer > 0 ? Date.now() + s.config.turnTimer * 1000 : 0;
+      s.game.turnUid = nextActiveUid(s, actorUid);
+      s.game.turnSeq = (s.game.turnSeq || 1) + 1;
       await pushRoomState(s);
     }
 
-    // Drop / Pack Round (+10 First Drop, +20 Mid Drop)
+    // Pack / Fold Round (+10 First Turn, +20 Mid Round)
+    function disarmPack() {
+      packArmed = false;
+      clearTimeout(packArmTimer);
+    }
+
     async function executePack(actorUid, isTimeoutDrop = false) {
       if (!roomState || roomState.game.phase !== "playing") return;
       if (roomState.game.turnUid !== actorUid) return;
@@ -1297,20 +1423,18 @@
       const penalty = (!isTimeoutDrop && (p.turnsTaken || 0) === 0) ? 10 : 20;
       p.dropped = true;
       p.lastDelta = penalty;
+      disarmPack();
 
       const remaining = activeUnDroppedIds(s);
       if (remaining.length <= 1) {
-        // Last standing player wins round automatically with 0
-        if (remaining.length === 1) {
-          s.players[remaining[0]].lastDelta = 0;
-        }
+        if (remaining.length === 1) s.players[remaining[0]].lastDelta = 0;
         finalizeRoundScores(s, remaining[0] || actorUid, true, `${p.name} packed (+${penalty}) — Last player standing takes 0!`);
         await pushRoomState(s);
         return;
       }
 
       s.game.turnUid = nextActiveUid(s, actorUid);
-      s.game.turnDeadline = s.config.turnTimer > 0 ? Date.now() + s.config.turnTimer * 1000 : 0;
+      s.game.turnSeq = (s.game.turnSeq || 1) + 1;
       await pushRoomState(s);
     }
 
@@ -1335,7 +1459,6 @@
           s.players[id].lastDelta = Math.min(40, ptsMap[id]);
         });
       } else {
-        // Wrong Show: Caller +40, lowest active player(s) 0, others capped at 40
         s.players[callerUid].lastDelta = 40;
         others.forEach((id) => {
           s.players[id].lastDelta = ptsMap[id] === minOther ? 0 : Math.min(40, ptsMap[id]);
@@ -1357,9 +1480,7 @@
         const p = s.players[id];
         if (!p.out) {
           p.totalScore += (p.lastDelta || 0);
-          if (p.totalScore >= s.config.targetScore) {
-            p.out = true;
-          }
+          if (p.totalScore >= s.config.targetScore) p.out = true;
         }
       });
 
@@ -1368,9 +1489,7 @@
       s.game.cleanShow = isClean;
       s.game.banner = bannerText;
       s.game.phase = survivors.length <= 1 ? "matchEnd" : "roundEnd";
-      s.game.turnDeadline = 0;
 
-      // Broadcast celebration toast
       s.chat = {
         id: "ev_" + Date.now(),
         who: s.game.phase === "matchEnd" ? "🏆 MATCH OVER" : (isClean ? "✨ CLEAN SHOW" : "💥 WRONG SHOW"),
@@ -1378,7 +1497,7 @@
       };
     }
 
-    // Re-Entry Support (Cutoff: Highest surviving score <= Target - 11)
+    // Re-Entry (Cutoff: Highest surviving score <= Target - 11)
     $("reEntryBtn").onclick = async () => {
       if (!roomState) return;
       const s = cleanFB(roomState);
@@ -1407,7 +1526,7 @@
       }
     };
 
-    // Bot AI (Runs only on Host client when an optional bot or Solo mode is active)
+    // Bot AI (Uses Free Same-Rank Match Drop too!)
     let botTimeout = null;
     function maybeScheduleBot() {
       clearTimeout(botTimeout);
@@ -1428,7 +1547,19 @@
           await executeShow(botUid, pts === 0);
           return;
         }
-        // Group non-joker cards by rank and drop highest total group
+
+        const topOpen = roomState.game.discardPile[roomState.game.discardPile.length - 1];
+        // Priority 1: If bot holds non-joker card(s) matching top Open Card rank, free Match-Drop!
+        if (topOpen && topOpen.rank !== jRank) {
+          const matching = bot.hand.filter((c) => c.rank === topOpen.rank);
+          if (matching.length > 0) {
+            selectedCardIds = new Set(matching.map((c) => c.id));
+            await executeMatchDrop(botUid);
+            return;
+          }
+        }
+
+        // Priority 2: Group cards by rank and drop highest-point group
         const groups = {};
         bot.hand.forEach((c) => {
           const v = cardPoints(c, jRank);
@@ -1439,43 +1570,49 @@
         const bestGroup = Object.values(groups).sort((a, b) => b.sum - a.sum)[0];
         selectedCardIds = new Set(bestGroup.cards.map((c) => c.id));
 
-        const topOpen = roomState.game.discardPile[roomState.game.discardPile.length - 1];
         const openVal = topOpen ? cardPoints(topOpen, jRank) : 10;
         await executeSwapMove(botUid, openVal <= 3 ? "open" : "deck");
-      }, 950);
+      }, 900);
     }
 
-    // Turn Timer Ticker
+    // Clock-Skew-Safe Turn Timer Ticker (Supports Fast 10s & 15s Timers Cleanly)
+    let timeoutBusy = false;
     setInterval(async () => {
-      if (!roomState || roomState.game?.phase !== "playing" || !roomState.game.turnDeadline) {
+      if (!roomState || roomState.game?.phase !== "playing" || !roomState.config.turnTimer) {
         $("timerDisplay").textContent = "";
         return;
       }
-      const rem = Math.max(0, Math.ceil((roomState.game.turnDeadline - Date.now()) / 1000));
+      const dur = roomState.config.turnTimer;
+      const elapsed = (Date.now() - localTurnStartMs) / 1000;
+      const rem = Math.max(0, Math.ceil(dur - elapsed));
       $("timerDisplay").textContent = `· ⏱ ${rem}s`;
 
-      if (rem === 0 && (mode === "solo" || roomState.hostUid === myUid)) {
-        const uid = roomState.game.turnUid;
-        const p = roomState.players[uid];
-        if (!p) return;
-        const nextTimeouts = (p.timeouts || 0) + 1;
-        if (nextTimeouts >= 3) {
-          roomState.players[uid].timeouts = nextTimeouts;
-          await executePack(uid, true);
-        } else {
-          // Safe auto-swap highest card from deck
-          const jRank = roomState.game.jokerRank;
-          const worst = [...p.hand].sort((a, b) => cardPoints(b, jRank) - cardPoints(a, jRank))[0];
-          if (worst) {
+      if (elapsed >= dur + 0.8 && !timeoutBusy && (mode === "solo" || roomState.hostUid === myUid)) {
+        timeoutBusy = true;
+        try {
+          const uid = roomState.game.turnUid;
+          const p = roomState.players[uid];
+          if (p) {
+            const nextTimeouts = (p.timeouts || 0) + 1;
             roomState.players[uid].timeouts = nextTimeouts;
-            selectedCardIds = new Set([worst.id]);
-            await executeSwapMove(uid, "deck");
+            if (nextTimeouts >= 3) {
+              await executePack(uid, true);
+            } else {
+              const jRank = roomState.game.jokerRank;
+              const worst = [...p.hand].sort((a, b) => cardPoints(b, jRank) - cardPoints(a, jRank))[0];
+              if (worst) {
+                selectedCardIds = new Set([worst.id]);
+                await executeSwapMove(uid, "deck", false);
+              }
+            }
           }
+        } finally {
+          timeoutBusy = false;
         }
       }
-    }, 500);
+    }, 350);
 
-    // Render Card DOM Element
+    // Render Card Element (Clearly Shows JOKER Badge on 0-Point Cards)
     function createCardEl(card, jokerRank, selectable = false) {
       const div = document.createElement("div");
       const red = isRedSuit(card.suit);
@@ -1484,19 +1621,17 @@
       if (selectable && selectedCardIds.has(card.id)) div.classList.add("selected");
       div.innerHTML = `
         <div class="c-top">${card.rank}${card.suit}</div>
-        ${isJ ? `<span class="joker-star">0</span>` : ""}
+        ${isJ ? `<span class="joker-star">JOKER</span>` : ""}
         <div class="c-mid">${card.suit}</div>
         <div class="c-bot">${card.rank}</div>
       `;
       return div;
     }
 
-    // Main State Renderer
     let lastRecordedPhase = null;
     function onStateUpdated() {
       if (!roomState) return;
 
-      // Incoming Live Chat / Meme Toast
       if (roomState.chat && roomState.chat.id !== lastToastId) {
         lastToastId = roomState.chat.id;
         showToast(roomState.chat.who, roomState.chat.text);
@@ -1509,11 +1644,18 @@
         return;
       }
 
+      // Reset local countdown cleanly whenever a new turn starts
+      const tKey = `${roomState.game.round}_${roomState.game.turnUid}_${roomState.game.turnSeq || 0}`;
+      if (tKey !== observedTurnKey) {
+        observedTurnKey = tKey;
+        localTurnStartMs = Date.now();
+        disarmPack();
+      }
+
       switchView("gameView");
       renderGameTable();
       maybeScheduleBot();
 
-      // Update Local Lifetime Stats once when match/round finishes
       if (phase !== lastRecordedPhase) {
         if (phase === "roundEnd" || phase === "matchEnd") {
           if (roomState.game.callerUid === myUid && roomState.game.cleanShow) {
@@ -1534,7 +1676,9 @@
     function renderWaitingRoom() {
       $("waitRoomCode").textContent = roomState.code;
       const c = roomState.config;
-      $("waitRuleSummary").textContent = `${c.handSize} Cards · Target ${c.targetScore} pts · ${c.turnTimer ? c.turnTimer + "s Timer" : "No Timer"} · Max ${c.maxSeats} Seats`;
+      const occupied = roomState.seatOrder.length;
+      const autoDecks = decksForOccupiedSeats(occupied);
+      $("waitRuleSummary").textContent = `${occupied}/${c.maxSeats} Occupied → ${autoDecks} ${autoDecks > 1 ? "Decks (104)" : "Deck (52)"} · ${c.handSize} Cards · Target ${c.targetScore} · ${c.turnTimer ? c.turnTimer + "s" : "No Timer"}`;
 
       const list = $("waitSeatList");
       list.innerHTML = "";
@@ -1549,11 +1693,11 @@
             <span class="av">${p.avatar}</span>
             <div style="min-width:0;">
               <div class="nm">${p.name}${uid === myUid ? " (You)" : ""}</div>
-              <div class="tag">${isHost ? "★ Room Host" : (p.isBot ? "Bot Seat" : "Ready")}</div>
+              <div class="tag">${isHost ? "★ Room Host" : (p.isBot ? "Bot Seat" : "Occupied")}</div>
             </div>
           `;
         } else {
-          div.innerHTML = `<span class="av">🪑</span><div class="nm">Open Friend Seat</div>`;
+          div.innerHTML = `<span class="av">🪑</span><div class="nm">Open Seat</div>`;
         }
         list.appendChild(div);
       }
@@ -1569,17 +1713,19 @@
       const me = roomState.players[myUid];
       const isMyTurn = g.phase === "playing" && g.turnUid === myUid;
 
-      // Round Header & Upright Peeking Joker
+      const dUsed = g.deckCountUsed || 1;
       $("roundLabel").textContent = `R${g.round}`;
-      $("jokerLabel").textContent = `Joker: ${g.jokerRank} (0 pt)`;
-      $("deckCountLabel").textContent = `Deck: ${g.deck.length}`;
+      $("jokerLabel").textContent = `JOKER: ${g.jokerRank} (0 pts)`;
+      $("deckCountLabel").textContent = `${dUsed} ${dUsed > 1 ? "Decks" : "Deck"} (${g.deck.length})`;
 
+      // Upright Peeking Round Joker Card Under Draw Deck
       const peek = $("peekingJokerCard");
       const jc = g.jokerCard;
       peek.classList.toggle("red", isRedSuit(jc.suit));
       $("peekRank").textContent = `${jc.rank}${jc.suit}`;
+      $("jokerPileCaption").textContent = `Deck · Joker ${jc.rank}`;
 
-      // Open Discard Card
+      // Face-up Open Discard Card
       const openHolder = $("openPileTap");
       openHolder.innerHTML = "";
       const topOpen = g.discardPile[g.discardPile.length - 1];
@@ -1588,7 +1734,7 @@
       }
       $("openPileLabel").textContent = g.lastBatch?.length > 1 ? `Open (${g.lastBatch.length}×${topOpen?.rank})` : "Open Card";
 
-      // Opponents Perimeter (ordered around table relative to my seat)
+      // Opponents Perimeter
       const ring = $("opponentsRing");
       ring.innerHTML = "";
       const order = roomState.seatOrder;
@@ -1599,7 +1745,7 @@
         const p = roomState.players[uid];
         const pod = document.createElement("div");
         pod.className = "opp-pod" + (g.turnUid === uid && g.phase === "playing" ? " turn" : "") + ((p.dropped || p.out) ? " dropped" : "");
-        const stateText = p.out ? "OUT" : (p.dropped ? `Drop +${p.lastDelta}` : `${p.hand.length}🂠`);
+        const stateText = p.out ? "OUT" : (p.dropped ? `Pack +${p.lastDelta}` : `${p.hand.length}🂠`);
         pod.innerHTML = `
           <div class="opp-top"><span>${p.avatar}</span><span class="opp-name">${p.name}</span></div>
           <div class="opp-meta">
@@ -1610,24 +1756,35 @@
         ring.appendChild(pod);
       }
 
-      // My Hand & Non-Enlarging Multi-Card Selection
+      // Player Hand & Selection Check
       $("myZone").classList.toggle("my-turn", isMyTurn);
       const myHand = me ? me.hand : [];
-      // Clean stale selected IDs
       const validIds = new Set(myHand.map((c) => c.id));
       selectedCardIds.forEach((id) => { if (!validIds.has(id)) selectedCardIds.delete(id); });
 
+      const chosen = myHand.filter((c) => selectedCardIds.has(c.id));
+      const hasSelection = chosen.length > 0;
+      const canMatchDrop = isMyTurn && hasSelection && Boolean(topOpen) && chosen[0].rank === topOpen.rank;
+
       const myPts = handPoints(myHand, g.jokerRank);
       $("myPtsPill").textContent = `${myPts} pts · Total ${me ? me.totalScore : 0}`;
-      $("myTurnStatus").textContent = isMyTurn ? "YOUR TURN — Select rank & tap pile" : `Waiting on ${roomState.players[g.turnUid]?.name || "..."}`;
+      $("myTurnStatus").textContent = isMyTurn ? "YOUR TURN" : `Turn: ${roomState.players[g.turnUid]?.name || "..."}`;
 
-      const hasSelection = selectedCardIds.size > 0;
       $("drawDeckTap").classList.toggle("ready", isMyTurn && hasSelection);
-      $("openPileTap").classList.toggle("ready", isMyTurn && hasSelection && Boolean(topOpen));
+      $("openPileTap").classList.toggle("ready", isMyTurn && hasSelection && Boolean(topOpen) && !canMatchDrop);
+      $("openPileTap").classList.toggle("match-ready", canMatchDrop);
 
-      $("turnHintBar").textContent = isMyTurn
-        ? (hasSelection ? `${selectedCardIds.size} card(s) selected — tap Draw Deck or Open Card to swap!` : "Tap card(s) of the same rank to drop, or call SHOW")
-        : `${roomState.players[g.turnUid]?.name || "Player"} is making a move...`;
+      if (isMyTurn) {
+        if (canMatchDrop) {
+          $("turnHintBar").textContent = `✨ Matches Open ${topOpen.rank}! Tap 'Match Drop' or Open Card to drop WITHOUT picking!`;
+        } else if (hasSelection) {
+          $("turnHintBar").textContent = `${chosen.length}×${chosen[0].rank} selected — tap Draw Deck or Open Card to swap`;
+        } else {
+          $("turnHintBar").textContent = "Select same-rank card(s) to drop, or call SHOW";
+        }
+      } else {
+        $("turnHintBar").textContent = `${roomState.players[g.turnUid]?.name || "Player"} is playing...`;
+      }
 
       const handRow = $("myHandRow");
       handRow.innerHTML = "";
@@ -1637,7 +1794,6 @@
           if (selectedCardIds.has(card.id)) {
             selectedCardIds.delete(card.id);
           } else {
-            // Check if existing selected cards share this rank; otherwise switch cleanly to this rank
             const firstId = [...selectedCardIds][0];
             const firstCard = myHand.find((x) => x.id === firstId);
             if (firstCard && firstCard.rank !== card.rank) {
@@ -1650,15 +1806,26 @@
         handRow.appendChild(el);
       });
 
-      // Action Buttons
+      // Dynamic Action Bar
+      $("actShowBtn").textContent = `SHOW (${myPts})`;
       $("actShowBtn").disabled = !isMyTurn;
       $("actDrawDeckBtn").disabled = !(isMyTurn && hasSelection);
-      $("actPickOpenBtn").disabled = !(isMyTurn && hasSelection && Boolean(topOpen));
-      const dropCost = (me && (me.turnsTaken || 0) === 0) ? 10 : 20;
-      $("actPackBtn").textContent = `Drop (+${dropCost})`;
+
+      const openOrMatchBtn = $("actOpenOrMatchBtn");
+      if (canMatchDrop) {
+        openOrMatchBtn.textContent = "Match Drop (0 Pick)";
+        openOrMatchBtn.className = "act-btn match-btn";
+        openOrMatchBtn.disabled = false;
+      } else {
+        openOrMatchBtn.textContent = "Drop & Open";
+        openOrMatchBtn.className = "act-btn swap-btn";
+        openOrMatchBtn.disabled = !(isMyTurn && hasSelection && Boolean(topOpen));
+      }
+
+      const packCost = (me && (me.turnsTaken || 0) === 0) ? 10 : 20;
+      $("actPackBtn").textContent = packArmed ? `Confirm +${packCost}?` : `Pack (+${packCost})`;
       $("actPackBtn").disabled = !isMyTurn;
 
-      // Round-End / Match-End Zero-Scroll Modal
       if (g.phase === "roundEnd" || g.phase === "matchEnd") {
         renderEndModal();
       } else {
@@ -1666,19 +1833,52 @@
       }
     }
 
-    // Interactive Pile & Button Bindings
+    // Interactive Pile & Action Bindings
     $("drawDeckTap").onclick = () => executeSwapMove(myUid, "deck");
-    $("openPileTap").onclick = () => executeSwapMove(myUid, "open");
     $("actDrawDeckBtn").onclick = () => executeSwapMove(myUid, "deck");
-    $("actPickOpenBtn").onclick = () => executeSwapMove(myUid, "open");
-    $("actPackBtn").onclick = () => executePack(myUid, false);
+
+    function handleOpenOrMatchTap() {
+      if (!roomState || roomState.game.phase !== "playing" || roomState.game.turnUid !== myUid) return;
+      const myHand = roomState.players[myUid]?.hand || [];
+      const chosen = myHand.filter((c) => selectedCardIds.has(c.id));
+      const topOpen = roomState.game.discardPile[roomState.game.discardPile.length - 1];
+      if (chosen.length > 0 && topOpen && chosen[0].rank === topOpen.rank) {
+        executeMatchDrop(myUid);
+      } else {
+        executeSwapMove(myUid, "open");
+      }
+    }
+    $("openPileTap").onclick = handleOpenOrMatchTap;
+    $("actOpenOrMatchBtn").onclick = handleOpenOrMatchTap;
+
+    $("actPackBtn").onclick = () => {
+      if (!roomState || roomState.game.turnUid !== myUid) return;
+      if (!packArmed) {
+        packArmed = true;
+        renderGameTable();
+        clearTimeout(packArmTimer);
+        packArmTimer = setTimeout(() => { packArmed = false; renderGameTable(); }, 3000);
+        return;
+      }
+      executePack(myUid, false);
+    };
     $("actShowBtn").onclick = () => executeShow(myUid, false);
 
+    // Fixed Sort Button: Round Jokers (0 pts) Always Sort First, Persists in Online Mode!
     $("sortHandBtn").onclick = async () => {
       if (!roomState || !roomState.players[myUid]) return;
-      const orderMap = Object.fromEntries(RANKS.map((r, i) => [r, i]));
-      roomState.players[myUid].hand.sort((a, b) => orderMap[a.rank] - orderMap[b.rank]);
+      const jRank = roomState.game.jokerRank;
+      const sorted = [...roomState.players[myUid].hand].sort((a, b) => {
+        const wa = cardSortWeight(a, jRank);
+        const wb = cardSortWeight(b, jRank);
+        if (wa !== wb) return wa - wb;
+        return SUITS.indexOf(a.suit) - SUITS.indexOf(b.suit);
+      });
+      roomState.players[myUid].hand = sorted;
       renderGameTable();
+      if (mode === "online" && db && currentRoomCode) {
+        await set(ref(db, `rooms/${currentRoomCode}/players/${myUid}/hand`), cleanFB(sorted));
+      }
     };
 
     function renderEndModal() {
@@ -1690,7 +1890,7 @@
       $("roundModalTitle").textContent = isMatch
         ? `🏆 Champion: ${champ ? champ.name : "Club Winner"}`
         : `Round ${g.round} Summary`;
-      $("roundModalSub").textContent = `Joker: ${g.jokerRank}`;
+      $("roundModalSub").textContent = `Joker: ${g.jokerRank} (0 pts)`;
       $("roundMemeBanner").textContent = g.banner || "Round Complete";
 
       const tbody = $("roundScoreBody");
@@ -1698,9 +1898,12 @@
       const sorted = [...roomState.seatOrder].sort((a, b) => roomState.players[a].totalScore - roomState.players[b].totalScore);
       sorted.forEach((id) => {
         const p = roomState.players[id];
-        const cardsStr = p.dropped && p.hand.length === 0
-          ? "—"
-          : (p.dropped ? "Dropped" : p.hand.map((c) => `${c.rank}${c.suit}`).join(" "));
+        let cardsStr = "";
+        if (p.dropped && p.hand.length === 0) cardsStr = "—";
+        else if (p.dropped) cardsStr = "Packed";
+        else if (p.hand.length === 0) cardsStr = "Cleared (0)";
+        else cardsStr = p.hand.map((c) => `${c.rank}${c.suit}${c.rank === g.jokerRank ? "★" : ""}`).join(" ");
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><b>${p.avatar} ${p.name}</b>${p.out ? ' <span style="color:#ef4444;font-size:0.68rem;">(OUT)</span>' : ""}</td>
@@ -1711,7 +1914,6 @@
         tbody.appendChild(tr);
       });
 
-      // Check Re-Entry eligibility for current user
       const me = roomState.players[myUid];
       const survScores = survivors.map((id) => roomState.players[id].totalScore);
       const maxSurv = survScores.length ? Math.max(...survScores) : 999;
@@ -1726,19 +1928,86 @@
       $("roundModal").classList.add("open");
     }
 
-    // Auto-Closing Meme & Rajini Chat Drawer
-    function buildMemeDrawer() {
+    // Categorized Chat Drawer: Telugu | Rajini | Saved Custom Chats
+    function renderChatTabContent() {
+      $("savedTabBtn").textContent = `Saved ★ (${profile.savedChats.length})`;
+      document.querySelectorAll(".chat-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === activeChatTab);
+      });
+
       const grid = $("memeGrid");
       grid.innerHTML = "";
-      MEMES.forEach((m) => {
-        const b = document.createElement("button");
-        b.className = "meme-btn";
-        b.innerHTML = `<small>${m.tag}</small>${m.text}`;
-        b.onclick = () => sendTableChat(m.text);
-        grid.appendChild(b);
-      });
+
+      if (activeChatTab === "telugu") {
+        TELUGU_CHATS.forEach((line) => {
+          const b = document.createElement("button");
+          b.className = "meme-btn";
+          b.innerHTML = `<small>Telugu</small>${line}`;
+          b.onclick = () => sendTableChat(line);
+          grid.appendChild(b);
+        });
+      } else if (activeChatTab === "rajini") {
+        RAJINI_CHATS.forEach((line) => {
+          const b = document.createElement("button");
+          b.className = "meme-btn";
+          b.innerHTML = `<small>Rajini</small>${line}`;
+          b.onclick = () => sendTableChat(line);
+          grid.appendChild(b);
+        });
+      } else {
+        if (profile.savedChats.length === 0) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "grid-column:span 2; text-align:center; color:var(--muted); font-size:0.76rem; padding:16px 8px;";
+          empty.textContent = "No saved custom chats yet. Type any line below and tap '+ Save' to keep it here!";
+          grid.appendChild(empty);
+        } else {
+          profile.savedChats.forEach((line, idx) => {
+            const row = document.createElement("div");
+            row.className = "saved-item";
+            const b = document.createElement("button");
+            b.className = "meme-btn";
+            b.innerHTML = `<small>Saved Custom</small>${line}`;
+            b.onclick = () => sendTableChat(line);
+
+            const del = document.createElement("button");
+            del.className = "del-saved-btn";
+            del.textContent = "✕";
+            del.title = "Remove";
+            del.onclick = () => {
+              profile.savedChats.splice(idx, 1);
+              saveProfile();
+              renderChatTabContent();
+            };
+            row.appendChild(b);
+            row.appendChild(del);
+            grid.appendChild(row);
+          });
+        }
+      }
     }
-    buildMemeDrawer();
+
+    document.querySelectorAll(".chat-tab").forEach((tabBtn) => {
+      tabBtn.onclick = () => {
+        activeChatTab = tabBtn.dataset.tab;
+        renderChatTabContent();
+      };
+    });
+    renderChatTabContent();
+
+    $("saveCustomChatBtn").onclick = () => {
+      const val = $("customChatInput").value.trim();
+      if (!val) {
+        showToast("Type First", "Enter a custom dialogue in the box, then tap + Save.");
+        return;
+      }
+      if (!profile.savedChats.includes(val)) {
+        profile.savedChats.unshift(val);
+        saveProfile();
+      }
+      $("customChatInput").value = "";
+      activeChatTab = "saved";
+      renderChatTabContent();
+    };
 
     async function sendTableChat(text) {
       const clean = text.trim();
@@ -1758,7 +2027,10 @@
       }
     }
 
-    $("chatToggleBtn").onclick = () => $("chatDrawerBackdrop").classList.add("open");
+    $("chatToggleBtn").onclick = () => {
+      renderChatTabContent();
+      $("chatDrawerBackdrop").classList.add("open");
+    };
     $("closeChatBtn").onclick = () => $("chatDrawerBackdrop").classList.remove("open");
     $("chatDrawerBackdrop").onclick = (e) => {
       if (e.target === $("chatDrawerBackdrop")) $("chatDrawerBackdrop").classList.remove("open");
@@ -1766,44 +2038,42 @@
     $("sendCustomChatBtn").onclick = () => sendTableChat($("customChatInput").value);
     $("customChatInput").onkeydown = (e) => { if (e.key === "Enter") sendTableChat($("customChatInput").value); };
 
-    // Info Modals (How to Play, FAQ, Changelog, Share, Report Bug)
+    // Info Modals
     const INFO_CONTENT = {
       howto: {
         title: "How to Play Least Count",
         html: `
-          <p><b>Goal:</b> Keep your hand total lower than everyone else at the table before calling <b>SHOW</b>.</p>
+          <p><b>Goal:</b> Hold a strictly lower point total than every other active player before calling <b>SHOW</b>.</p>
           <p><b>Card Points:</b><br/>
-          • <b>Round Joker</b> (peeking upright under Draw Deck — all matching ranks): <b>0 pts</b><br/>
+          • <b>Round Joker</b> (upright card marked <b>JOKER</b> peeking under Draw Deck — all cards of that rank): <b>0 pts</b><br/>
           • <b>Ace (A):</b> 1 pt · <b>2–10:</b> Face value · <b>J / Q / K:</b> 10 pts each</p>
-          <p><b>1-Tap Swap Flow:</b><br/>
-          1. Tap 1 or more cards of the <b>same rank</b> in your hand (e.g. pair of Kings).<br/>
-          2. Tap either the <b>Draw Deck</b> or the <b>Open Card</b> to drop your selected cards and pick 1 card in a single move.</p>
-          <p><b>Scoring Rules:</b><br/>
-          • <b>Clean Show:</b> Strictly lowest hand gets <b>0 pts</b>; others get their hand total (capped at 40).<br/>
-          • <b>Wrong Show:</b> If anyone ties or beats your total, caller gets <b>+40 pts</b>, lowest gets <b>0</b>, others capped at 40.<br/>
-          • <b>Auto Clean Show:</b> Reaching <b>0 pts</b> triggers Clean Show immediately.<br/>
-          • <b>Pack / Drop:</b> First turn <b>+10 pts</b> · Mid-round <b>+20 pts</b>.</p>
+          <p><b>On Your Turn:</b><br/>
+          1. <b>Same-Rank Free Match Drop (No Pick):</b> If your selected card(s) match the rank of the face-up <b>Open Card</b>, tap <b>Match Drop (0 Pick)</b> (or tap the Open Card) to discard them <b>without drawing a card</b>!<br/>
+          2. <b>Normal Drop & Pick:</b> Select 1 or more cards of the <b>same rank</b>, then tap <b>Draw Deck</b> or <b>Open Card</b> to discard them and pick 1 card.<br/>
+          3. <b>SHOW:</b> Clean Show = <b>0 pts</b> (others get hand points, capped at 40). Wrong Show (tied or higher) = caller <b>+40 pts</b>, lowest gets <b>0</b>.<br/>
+          4. <b>Pack:</b> Fold on first turn for <b>+10 pts</b>, or mid-round for <b>+20 pts</b>.</p>
         `
       },
       faq: {
-        title: "Club FAQ & Table Rules",
+        title: "FAQ & Auto Deck Scaling",
         html: `
-          <p><b>How do friends join with zero bots?</b><br/>Tap <b>Create Friends Room</b> and tap <b>Invite on WhatsApp</b>. Only real friends who open your link or enter the 4-digit code take seats.</p>
-          <p><b>When do 2 decks kick in?</b><br/>Tables with 5–8 players (or 4+ players playing 7-card hands) automatically deal with 2 shuffled decks (104 cards).</p>
-          <p><b>What happens if a friend gets a call or refreshes?</b><br/>Reopening the same room link restores their seat and live hand automatically.</p>
-          <p><b>How does Re-Entry work?</b><br/>If you cross the target score while all surviving players are at or below <b>Target − 11</b>, you can re-enter at 1 point above the highest surviving score.</p>
+          <p><b>How are 1 vs 2 Decks chosen?</b><br/>Decks scale automatically by <b>actual occupied active seats</b> when the round deals (not the Max Seats cap):<br/>
+          • <b>2 to 4 occupied seats:</b> 1 Deck (52 cards)<br/>
+          • <b>5 to 8 occupied seats:</b> 2 Decks (104 cards)</p>
+          <p><b>How does Sort work?</b><br/>Tapping <b>Sort (0→K)</b> puts all <b>0-point Round Jokers</b> first on the left, followed by A, 2…10, J, Q, K, and keeps that order saved.</p>
+          <p><b>How does Re-Entry work?</b><br/>If you bust while all surviving players are at or below <b>Target − 11</b>, tap <b>Re-Enter</b> to rejoin at 1 point above the highest surviving score.</p>
         `
       },
       changelog: {
-        title: "What's New — v2.0 Live Multiplayer",
+        title: "What's New — v2.1 Rules & Mobile Update",
         html: `
-          <p><b>v2.0 (Live Friends Edition)</b><br/>
-          • Real-time Firebase multiplayer rooms (2–8 friends, zero auto-bots)<br/>
-          • 1-tap WhatsApp deep-link invites (<code>?room=CODE</code>)<br/>
-          • Live synced Telugu memes & Rajinikanth 3-second table toasts<br/>
-          • Refresh reconnect, Re-Entry support & 3-timeout AFK protection</p>
-          <p><b>v1.0</b><br/>
-          • Charcoal Slate & Deep Pine poker themes, upright peeking Round Joker, non-enlarging multi-card select & local JSON backup.</p>
+          <p><b>v2.1</b><br/>
+          • Added <b>Same-Rank Match Drop (0 Pick)</b> onto matching Open Card<br/>
+          • Fixed <b>Sort (0→K)</b> so 0-point Round Jokers sort first & stay saved<br/>
+          • Clear <b>JOKER</b> badge on peeking card under Draw Deck & hand Jokers<br/>
+          • Added <b>Custom Target Score</b> + <b>10s / 15s / 20s</b> Turn Timers<br/>
+          • Categorized <b>Chat</b> drawer: <b>Telugu</b>, <b>Rajini</b> & <b>Saved ★</b> custom chats<br/>
+          • Zero-scroll mobile Lobby with side-by-side Room Code + Join Table bar</p>
         `
       }
     };
@@ -1831,7 +2101,7 @@
     };
 
     $("bugBtn").onclick = () => {
-      const txt = encodeURIComponent("Hey! Spotted a bug / meme idea on Least Count Club: ");
+      const txt = encodeURIComponent("Hey! Spotted a bug / rule tweak on Least Count Club: ");
       window.open(`https://wa.me/?text=${txt}`, "_blank");
     };
   </script>
